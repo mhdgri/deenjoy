@@ -2,6 +2,9 @@
 (function () {
   var PKG = 'com.mhdgri.deenjoy';
   var PLAY = 'https://play.google.com/store/apps/details?id=' + PKG;
+  var APPSTORE = 'https://apps.apple.com/app/id6840656066';
+  // iPhone et iPad (un iPad récent se présente comme un Mac tactile)
+  var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   var kind = document.body.getAttribute('data-kind'); // 'defi' ou 'partie'
   var q = new URLSearchParams(location.search);
   var code = (q.get('c') || '').trim().toUpperCase();
@@ -10,7 +13,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
-  $('play').href = PLAY;
+  $('play').href = ios ? APPSTORE : PLAY;
+  if (ios) $('play').textContent = 'Pas encore l’appli ? App Store';
   if (!ok) {
     $('titre').textContent = kind === 'defi' ? 'Défi introuvable' : 'Partie introuvable';
     $('texte').textContent = 'Ce lien est incomplet. Demande à ton ami de te le renvoyer.';
